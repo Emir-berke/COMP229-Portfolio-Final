@@ -19,7 +19,14 @@ app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 app.use(compress());
 app.use(helmet());
-app.use(cors());
+app.use(cors({
+  origin: [
+    "http://localhost:5173",
+    "http://localhost:5174",
+    "http://localhost:4173",
+    "https://emir-portfolio-frontend.onrender.com"
+  ]
+}));
 
 // API Routes
 app.use("/", userRoutes);
