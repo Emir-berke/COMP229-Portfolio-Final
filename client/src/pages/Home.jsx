@@ -24,24 +24,28 @@ function Home() {
             AI engineering and data analysis.
           </p>
 
-          <p>
+          <p className="home-description">
             My goal is to turn ideas into practical tools while
             growing my programming and problem-solving skills.
+          </p>
+
+          <p className="home-description">
+            This portfolio uses GitHub Actions for automated
+            testing and Render for continuous cloud deployment.
           </p>
 
           <div className="home-actions">
             <Link to="/about" className="button-link">
               Learn more about me
             </Link>
-
           </div>
         </div>
 
-    <img
-      src={`${import.meta.env.BASE_URL}MyPhoto.jpeg`}
-      alt="Emir Berke Peker"
-      className="home-photo"
-    />
+        <img
+          src={`${import.meta.env.BASE_URL}MyPhoto.jpeg`}
+          alt="Emir Berke Peker"
+          className="home-photo"
+        />
       </div>
     </main>
   )
