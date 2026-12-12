@@ -181,7 +181,7 @@ npm run dev
 
 The frontend and backend will start using the project's development scripts.
 
-**Frontend:** http://localhost:5173/react-portfolio/
+**Frontend:** http://localhost:5173/
 
 **Backend:** http://localhost:5000
 

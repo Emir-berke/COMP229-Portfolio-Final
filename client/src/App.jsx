@@ -1,5 +1,4 @@
-
-import { useEffect, useState } from "react";
+import { useEffect, useState, lazy, Suspense } from "react";
 import {
   HashRouter,
   Routes,
@@ -12,14 +11,16 @@ import {
 import "./App.css";
 
 import Home from "./pages/Home";
-import About from "./pages/About";
-import Projects from "./pages/Projects";
-import Education from "./pages/Education";
-import Services from "./pages/Services";
-import Contact from "./pages/Contact";
-import Signin from "./pages/Signin";
-import Signup from "./pages/Signup";
-import AdminMessages from "./pages/AdminMessages";
+
+// Lazy loading for better performance
+const About = lazy(() => import("./pages/About"));
+const Projects = lazy(() => import("./pages/Projects"));
+const Education = lazy(() => import("./pages/Education"));
+const Services = lazy(() => import("./pages/Services"));
+const Contact = lazy(() => import("./pages/Contact"));
+const Signin = lazy(() => import("./pages/Signin"));
+const Signup = lazy(() => import("./pages/Signup"));
+const AdminMessages = lazy(() => import("./pages/AdminMessages"));
 
 import {
   getCurrentUser,
@@ -101,21 +102,24 @@ function PortfolioApp() {
         )}
       </nav>
 
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/projects" element={<Projects />} />
-        <Route path="/education" element={<Education />} />
-        <Route path="/services" element={<Services />} />
-        <Route path="/contact" element={<Contact />} />
-        <Route path="/signin" element={<Signin />} />
-        <Route path="/signup" element={<Signup />} />
+      {/* Load pages only when they are needed */}
+      <Suspense fallback={<p>Loading page...</p>}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/education" element={<Education />} />
+          <Route path="/services" element={<Services />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/signin" element={<Signin />} />
+          <Route path="/signup" element={<Signup />} />
 
-        <Route
-          path="/admin/messages"
-          element={<AdminMessages />}
-        />
-      </Routes>
+          <Route
+            path="/admin/messages"
+            element={<AdminMessages />}
+          />
+        </Routes>
+      </Suspense>
 
       <footer className="site-footer">
         <p>© {new Date().getFullYear()} Emir Berke Peker</p>

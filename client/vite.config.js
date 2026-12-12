@@ -1,7 +1,8 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
-// https://vite.dev/config/
+// Vite configuration for Render deployment
 export default defineConfig({
-  plugins: [react()],base: '/react-portfolio/',
+  plugins: [react()],
+  base: '/',
 })

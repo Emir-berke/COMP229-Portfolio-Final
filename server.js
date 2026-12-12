@@ -18,13 +18,16 @@ async function startServer() {
 
     console.log('Connected to MongoDB database: Portfolio')
 
-    app.listen(config.port, () => {
-      console.log(`Backend running at http://localhost:${config.port}`)
+    app.listen(config.port, '0.0.0.0', () => {
+      console.log(`Backend running on port ${config.port}`)
     })
+
   } catch (error) {
     console.error('Database connection failed:', error.name)
     console.error('Error code:', error.code)
     console.error('Details:', error.message)
+
+    process.exit(1)
   }
 }
 
