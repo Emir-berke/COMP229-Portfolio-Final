@@ -1,12 +1,12 @@
-# COMP229 Assignment 3 – Full Stack Portfolio Application
+# COMP229 Assignment 4 – Final Portfolio Application
 
 ## Project Description
 
-This project is a full-stack portfolio application developed for COMP229 – Web Application Development, Assignment 3 at Centennial College.
+This project is a full-stack portfolio application developed for COMP229 – Web Application Development, Assignment 4 at Centennial College.
 
 The application was built using the MERN stack (MongoDB, Express.js, React, and Node.js). It connects the React frontend to a REST API backend and uses MongoDB Atlas to store application data.
 
-Assignment 3 extends the previous portfolio application by adding user authentication, role-based authorization, React forms, state management, and frontend CRUD operations.
+Assignment 4 focuses on automated testing, performance optimization, security, cloud deployment, and CI/CD using GitHub Actions and Render.
 
 ## Technologies Used
 
@@ -210,7 +210,7 @@ https://github.com/Emir-berke/COMP229-Assignment3-Portfolio
 
 **Course:** COMP229 – Web Application Development
 
-**Assignment:** Assignment 3 – Full Stack Portfolio Application
+**Assignment:** Assignment 4 – Final Portfolio Application
 
 **Student:** Emir Berke Peker
 
